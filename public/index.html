@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b2b">
+  <title>FollowUp Desk</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">↗</span><span>FollowUp <b>Desk</b></span></div>
+      <p class="side-label">WORKSPACE</p>
+      <nav aria-label="Task views">
+        <button class="nav active" data-view="all"><span>▦</span> All follow-ups <i id="count-all">0</i></button>
+        <button class="nav" data-view="today"><span>◷</span> Due today <i id="count-today">0</i></button>
+        <button class="nav" data-view="overdue"><span>!</span> Overdue <i id="count-overdue">0</i></button>
+        <button class="nav" data-view="upcoming"><span>↗</span> Upcoming <i id="count-upcoming">0</i></button>
+        <button class="nav" data-view="done"><span>✓</span> Completed <i id="count-done">0</i></button>
+      </nav>
+      <div class="side-note"><span class="dot"></span> Local workspace<br><small>Stored on this device</small></div>
+    </aside>
+    <main>
+      <header class="top"><span>WORKSPACE / FOLLOW-UPS</span><time id="date-label"></time></header>
+      <section class="intro">
+        <div><p class="eyebrow">PERSONAL OPERATIONS</p><h1>Follow-up overview</h1>
+          <p class="subtitle">Keep commitments visible and make the next check-in count.</p></div>
+        <button class="primary" id="new-task">＋ New follow-up</button>
+      </section>
+      <section class="metrics" aria-label="Follow-up summary">
+        <article><span class="metric-icon mint">▤</span><p>Open follow-ups</p><strong id="metric-open">0</strong></article>
+        <article><span class="metric-icon sand">◷</span><p>Due today</p><strong id="metric-today">0</strong></article>
+        <article><span class="metric-icon rose">!</span><p>Overdue</p><strong id="metric-overdue">0</strong></article>
+        <article><span class="metric-icon blue">✓</span><p>Completed</p><strong id="metric-done">0</strong></article>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><p class="eyebrow">YOUR LIST</p><h2 id="list-title">All follow-ups</h2></div>
+          <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search follow-ups" aria-label="Search follow-ups"></label>
+        </div>
+        <div id="notice" role="status" aria-live="polite"></div>
+        <div id="task-list"></div>
+      </section>
+      <footer>FollowUp Desk · Local-first workspace</footer>
+    </main>
+  </div>
+  <dialog id="editor">
+    <form id="task-form">
+      <div class="dialog-head"><div><p class="eyebrow">FOLLOW-UP DETAILS</p><h2 id="dialog-title">New follow-up</h2></div>
+        <button type="button" class="icon-button" id="close-editor" aria-label="Close editor">×</button></div>
+      <label>Title <input name="title" maxlength="120" required placeholder="e.g. Review project proposal"></label>
+      <label>Contact <input name="contact" maxlength="100" placeholder="Person or team"></label>
+      <div class="form-row"><label>Due date <input name="due" type="date" required></label>
+        <label>Priority <select name="priority"><option value="low">Low</option><option value="normal" selected>Normal</option><option value="high">High</option></select></label></div>
+      <label>Notes <textarea name="notes" maxlength="2000" rows="3" placeholder="Add context or next steps"></textarea></label>
+      <p id="form-error" role="alert"></p>
+      <div class="actions"><button type="button" class="secondary" id="cancel-editor">Cancel</button><button class="primary" type="submit">Save follow-up</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

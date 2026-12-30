@@ -1,0 +1,13 @@
+{
+  "name": "followup-desk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local workspace for tracking follow-ups.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "check": "node --check server.js && node --check lib/tasks.js && node --check public/app.js && node --test",
+    "release": "powershell -NoProfile -File scripts/release.ps1"
+  },
+  "engines": { "node": ">=20" }
+}
